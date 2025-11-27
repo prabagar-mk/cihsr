@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <!-- <ion-buttons>
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons> -->
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Scan Code</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- <ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">scanCode</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  
+    Permission: {{permissionData}} <br />
+    {{permissionData | json}}
+    Barcodes: {{barcodes}}<br /> <br />
+    {{barcodes | json}}
+  
+  
+</ion-content> -->
+
+<ion-content>
+  <!-- <video #video autoplay class="video"></video> -->
+  <div *ngIf="webEnterRegistrationId" style="margin-top: 10px;">
+    <ion-item lines="none" style="padding-top: 10px;">
+      <ion-label position="stacked">You are submitting registration ID for {{selectedItem}}</ion-label>
+      <ion-input style="margin-top: 15px;"
+        class="ion-input-style"
+        type="text"
+        [clearInput]="true"
+        helperText="Enter a valid Registration ID"
+        label="Registration ID"
+        fill="outline"
+        placeholder="NETBCONF001"
+        [(ngModel)]="regId"
+        labelPlacement="stacked"
+      ></ion-input>
+    </ion-item>
+    <ion-button
+      expand="block"
+      type="button"
+      (click)="submitRegisterationId()"
+      style="--background: #3498db"
+      class="ion-padding-horizontal ion-margin-vertical"
+    >
+      Submit {{selectedItem}}
+    </ion-button>
+  </div>
+
+  <div *ngIf="!webEnterRegistrationId" #square class="square"></div>
+  <div *ngIf="!webEnterRegistrationId" class="zoom-ratio-wrapper">
+    <ion-range
+      [min]="minZoomRatio"
+      [max]="maxZoomRatio"
+      [disabled]="minZoomRatio === undefined || maxZoomRatio === undefined"
+      (ionChange)="setZoomRatio($any($event))"
+    ></ion-range>
+  </div>
+</ion-content>
+<ion-fab
+  *ngIf="!isWeb"
+  slot="fixed"
+  horizontal="end"
+  vertical="bottom"
+>
+  <ion-fab-button (click)="newScan()">
+    <ion-icon name="scan-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

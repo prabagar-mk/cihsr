@@ -1,0 +1,922 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-bgcolor" style="text-align: center">
+    <!-- <img class="homeLogo" alt="CIHSR" src="../../../assets/logo-full-new1.png" />
+    <ion-title class="mainTitle">Conference Registration</ion-title> -->
+    <ion-img
+      style="margin-left: 15%; width: 70%"
+      src="../../assets/north-ease-TB-conference-2025.jpg"
+      alt="North-East TB Conference"
+    ></ion-img>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="wrap-login100">
+    <div class="textalign-center subheadings">
+      <ion-title class="subheadings subTitle">
+        <h5>NE TB Conference 2025</h5>
+        <h5>Event Timing: 29-30 November 2025</h5>
+        <h5>Event Address: CIHSR, 4th Mile, Dimapur, Nagaland</h5>
+        <h5>Contact us at : 98625 83190 / 97746 23232</h5>
+        <h5 class="mandatoryText">* Indicates required question</h5>
+      </ion-title>
+    </div>
+    <form [formGroup]="registrationForm">
+      <ion-card color="light" *ngIf="showCardOne">
+        <!-- <ion-card-header>
+        <ion-card-title>Card Title</ion-card-title>
+        <ion-card-subtitle>Card Subtitle</ion-card-subtitle>
+      </ion-card-header> -->
+        <ion-card-content>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-input
+              class="ion-input-style"
+              type="email"
+              [clearInput]="true"
+              helperText="Enter a valid email"
+              errorText="Invalid email"
+              label="Your Email"
+              placeholder="john@doe.com"
+              formControlName="email"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextOne()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardTwo">
+        <ion-card-content class="margin-bottom">
+          <!-- <ion-item lines="none"> -->
+          <h4 class="margin-bottom">
+            <b>Inner Line Permit (ILP)</b> Requirement to enter Nagaland.
+          </h4>
+          <p class="margin-bottom">
+            The Government of Nagaland has made it mandatory for all individuals
+            who are not indigenous inhabitants of Nagaland—including both Indian
+            citizens and foreign nationals—to obtain the Inner Line Permit (ILP)
+            in order to enter the state for a limited period.<br />
+            You are requested to kindly visit the link provided below and
+            complete the necessary formalities at your earliest convenience.
+          </p>
+
+          <h5 class="text-bold margin-bottom">
+            Select the “Domestic Tourist” category, which offers a permit valid
+            for 30 days.
+          </h5>
+          <h5 class="text-bold margin-bottom">
+            Documents required: AADHAR, a scanned photo, quote local reference -
+            Ms Asongla 9862583190
+          </h5>
+          <h5 class="text-bold margin-bottom">
+            Click the link below:
+            <a href="https://ilp.nagaland.gov.in/ilp/apply" target="_blank">
+              https://ilp.nagaland.gov.in/ilp/apply
+            </a>
+          </h5>
+          <!-- </ion-item> -->
+
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextTwo()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backTwo()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardThree">
+        <ion-card-content>
+          <ion-item lines="none">
+            <h3><b>Personal Information</b></h3>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-select
+              class="ion-input-style"
+              aria-label="prefix"
+              label="Prefix"
+              placeholder="Select prefix"
+              formControlName="prefix"
+            >
+              <ion-select-option value="Dr.">Dr</ion-select-option>
+              <ion-select-option value="Mr.">Mr</ion-select-option>
+              <ion-select-option value="Mrs.">Mrs</ion-select-option>
+              <ion-select-option value="Miss.">Miss</ion-select-option>
+              <ion-select-option value="Prof.">Prof</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="Full Name"
+              placeholder="Enter Full Name"
+              formControlName="registrantFullName"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="gender"
+              label="Gender"
+              placeholder="Select gender"
+              formControlName="gender"
+            >
+              <ion-select-option value="male">Male</ion-select-option>
+              <ion-select-option value="female">Female</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="Designation"
+              placeholder="Enter Designation"
+              formControlName="designation"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="profession"
+              label="Domain (Profession)"
+              placeholder="Select Domain (Profession)"
+              formControlName="profession"
+            >
+              <ion-select-option value="medicine">Medicine</ion-select-option>
+              <ion-select-option value="nursing">Nursing</ion-select-option>
+              <ion-select-option value="alliedhealth"
+                >Allied health</ion-select-option
+              >
+              <ion-select-option value="administration"
+                >Administration</ion-select-option
+              >
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="Organization / Institution"
+              placeholder="Enter Organization / Institution"
+              formControlName="organization"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="organizationType"
+              label="Organization Type"
+              placeholder="Select Organization Type"
+              formControlName="organizationType"
+            >
+              <ion-select-option value="government"
+                >Government</ion-select-option
+              >
+              <ion-select-option value="ngo">NGO</ion-select-option>
+              <ion-select-option value="private">Private</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="state"
+              label="State"
+              placeholder="Select State"
+              formControlName="state"
+            >
+              <ion-select-option
+                *ngFor="let state of states"
+                value="{{state.key}}"
+                >{{state.name}}</ion-select-option
+              >
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="City"
+              placeholder="Enter your City"
+              formControlName="city"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-input
+              class="ion-input-style"
+              type="number"
+              [clearInput]="true"
+              label="Pincode"
+              placeholder="Enter your Pincode"
+              formControlName="pincode"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-input
+              class="ion-input-style"
+              type="number"
+              [clearInput]="true"
+              label="WhatsApp Number"
+              placeholder="Enter WhatsApp Number"
+              formControlName="whatsappNumber"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-input
+              class="ion-input-style"
+              type="number"
+              [clearInput]="true"
+              label="Alternate Contact Number (Emergency Contact)"
+              placeholder="Enter Alternate Contact Number (Emergency Contact)"
+              formControlName="alternateContact"
+              labelPlacement="stacked"
+            ></ion-input>
+          </ion-item>
+        </ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <ion-button
+                fill="clear"
+                type="button"
+                (click)="nextThree()"
+                style="--background: #3498db; color: white"
+                class="ion-padding-horizontal ion-margin-vertical"
+                [disabled]="!registrationForm.controls['registrantFullName'].value || !registrationForm.controls['gender'].value || 
+              !registrationForm.controls['designation'].value || !registrationForm.controls['profession'].value || 
+              !registrationForm.controls['organization'].value || !registrationForm.controls['organizationType'].value || 
+              !registrationForm.controls['state'].value || !registrationForm.controls['whatsappNumber'].value"
+              >
+                Next&nbsp;<ion-icon
+                  name="chevron-forward-circle-outline"
+                ></ion-icon>
+              </ion-button>
+            </ion-col>
+            <ion-col>
+              <ion-button
+                fill="clear"
+                type="button"
+                (click)="backThree()"
+                style="--background: #34db42; color: white"
+                class="ion-padding-horizontal ion-margin-vertical"
+              >
+                <ion-icon name="chevron-back-circle-outline"></ion-icon
+                >&nbsp;Back
+              </ion-button>
+            </ion-col>
+            <ion-col>
+              <ion-button
+                fill="clear"
+                type="button"
+                (click)="clearForm()"
+                style="--background: #3498db; color: white"
+                class="ion-padding-horizontal ion-margin-vertical"
+                >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+              ></ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardFour">
+        <ion-card-content>
+          <ion-item lines="none">
+            <h3><b>Travel and Accommodation</b></h3>
+            <!-- <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="Travel and Accommodation"
+              placeholder="Enter Travel and Accommodation Details"
+              formControlName="travelAccommodation"
+              labelPlacement="stacked"
+            >
+            </ion-input> -->
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label class="margin-bottom" position="stacked"
+              ><font color="red">*</font>Do you require accommodation
+              assistance?</ion-label
+            >
+            <ion-radio-group formControlName="requireAccommodationAssistance">
+              <ion-item>
+                <ion-radio value="yes">Yes</ion-radio>
+              </ion-item>
+              <ion-item>
+                <ion-radio value="no">No</ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label class="margin-bottom" position="stacked"
+              ><font color="red">*</font>Mode of Travel</ion-label
+            >
+            <ion-radio-group
+              formControlName="travelMode"
+              label="Mode of Travel"
+            >
+              <ion-item>
+                <ion-radio value="air">Air</ion-radio>
+              </ion-item>
+              <ion-item>
+                <ion-radio value="train">Train</ion-radio>
+              </ion-item>
+              <ion-item>
+                <ion-radio value="bus">Bus</ion-radio>
+              </ion-item>
+              <ion-item>
+                <ion-radio value="personalVehicle">Personal Vehicle</ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-datetime
+              presentation="date"
+              [multiple]="false"
+              formControlName="arrivalDate"
+              label="Expected Date of Arrival (DD-MM-YYYY)"
+            >
+              <span slot="title">Expected Date of Arrival (DD-MM-YYYY)</span>
+            </ion-datetime>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-datetime
+              presentation="date"
+              [multiple]="false"
+              formControlName="departureDate"
+              label="Expected Date of Departure (DD-MM -YYYY)"
+            >
+              <span slot="title">Expected Date of Departure (DD-MM -YYYY)</span>
+            </ion-datetime>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextFour()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  [disabled]="!registrationForm.controls['requireAccommodationAssistance'].value || !registrationForm.controls['travelMode'].value || 
+              !registrationForm.controls['arrivalDate'].value || !registrationForm.controls['departureDate'].value"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backFour()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardFive">
+        <ion-card-content>
+          <ion-item lines="none">
+            <h3><b>Special Requirements</b></h3>
+            <!-- <ion-textarea
+              class="ion-input-style"
+              label="Special Requirements"
+              labelPlacement="stacked"
+              fill="solid"
+              formControlName="specialRequirements"
+              placeholder="Description (Optional)"
+            ></ion-textarea> -->
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="dietaryPreferences"
+              label="Please mention any dietary preferences"
+              placeholder="Select Dietary Preference"
+              formControlName="dietaryPreferences"
+            >
+              <ion-select-option value="veg">Veg</ion-select-option>
+              <ion-select-option value="nonveg">Non-Veg</ion-select-option>
+              <ion-select-option value="jain">Jain</ion-select-option>
+              <ion-select-option value="diabeticLowSodium"
+                >Diabetic/Low Sodium</ion-select-option
+              >
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-textarea
+              class="ion-input-style"
+              label="Any accessibility needs or medical conditions"
+              labelPlacement="stacked"
+              fill="solid"
+              formControlName="medicalConditions"
+              placeholder="Provide details"
+            ></ion-textarea>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextFive()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  [disabled]="!registrationForm.controls['dietaryPreferences'].value"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backFive()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardSix">
+        <ion-card-content>
+          <ion-item lines="none">
+            <h3><b>Participation Details</b></h3>
+            <!-- <ion-textarea
+              class="ion-input-style"
+              label="Participation Details"
+              labelPlacement="stacked"
+              fill="solid"
+              formControlName="participationDetails"
+              placeholder="Provide details"
+            ></ion-textarea> -->
+          </ion-item>
+          <ion-item lines="none">
+            <font color="red">*</font>
+            <ion-select
+              class="ion-input-style"
+              aria-label="role"
+              label="Role (Select One)"
+              placeholder="Select Role"
+              formControlName="role"
+            >
+              <ion-select-option value="delegate">Delegate</ion-select-option>
+              <ion-select-option value="speaker">Speaker</ion-select-option>
+              <ion-select-option value="panelist">Panelist</ion-select-option>
+              <ion-select-option value="volunteer">Volunteer</ion-select-option>
+              <ion-select-option value="sponsor">Sponsor</ion-select-option>
+              <ion-select-option value="programOrganizer"
+                >Program Organizer</ion-select-option
+              >
+              <ion-select-option value="CIHSRStaff"
+                >CIHSR Staff</ion-select-option
+              >
+              <ion-select-option value="postGraduateStudent"
+                >Post graduate Student</ion-select-option
+              >
+            </ion-select>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-select
+              class="ion-input-style"
+              aria-label="presentPosterPaper"
+              label="Would you like to present a paper or poster?"
+              placeholder="Select Yes/No"
+              formControlName="presentPosterPaper"
+            >
+              <ion-select-option value="yes">Yes</ion-select-option>
+              <ion-select-option value="no">No</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item
+            lines="none"
+            *ngIf="registrationForm.controls['presentPosterPaper'].value==='yes'"
+          >
+            <ion-textarea
+              class="ion-input-style"
+              label="If 'Yes' to the above, title or topic of presentation"
+              labelPlacement="stacked"
+              fill="solid"
+              formControlName="presentPosterPaperYes"
+              placeholder="Provide details"
+            ></ion-textarea>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col *ngIf="!showSubmitButton">
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextSix()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  [disabled]="!registrationForm.controls['role'].value"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col *ngIf="showSubmitButton">
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="submitRegistration()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Submit Registration&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backSix()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardSeven">
+        <ion-card-content>
+          <h4 class="margin-bottom">
+            <b>Mode of Payment</b>
+          </h4>
+          <p class="margin-bottom">
+            After you make the payment and attach the verification, accounting
+            receipt will be sent to the email you provided.
+          </p>
+          <ion-item lines="none">
+            <ion-label class="margin-bottom" position="stacked"
+              ><font color="red">*</font>Registration Category (inclusive of
+              GST)</ion-label
+            >
+            <ion-radio-group formControlName="registrationCategory">
+              <ion-item>
+                <ion-radio value="consultant"
+                  >Consultant - Rs. 2000/-</ion-radio
+                >
+              </ion-item>
+              <ion-item>
+                <ion-radio value="freshGraduateMedicalOfficer"
+                  >Fresh Graduate Medical Officer - Rs. 1000/-</ion-radio
+                >
+              </ion-item>
+              <ion-item>
+                <ion-radio value="NursingParaMedStudent"
+                  >Student: Nursing/Paramedical/Medical - Rs. 500/-</ion-radio
+                >
+              </ion-item>
+              <ion-item
+                *ngIf="registrationForm.controls['role'].value==='sponsor' || registrationForm.controls['role'].value==='programOrganizer' || registrationForm.controls['role'].value==='CIHSRStaff'"
+              >
+                <ion-radio value="freeCategory"
+                  >Free Category - Rs. 0/-</ion-radio
+                >
+              </ion-item>
+            </ion-radio-group>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label class="margin-bottom" position="stacked"
+              ><font color="red">*</font>How do you want to make the
+              payment?</ion-label
+            >
+            <ion-radio-group formControlName="paymentMode">
+              <ion-item>
+                <ion-radio value="bankTransfer">Bank Transfer</ion-radio>
+              </ion-item>
+              <ion-item>
+                <ion-radio value="upiGPayPhonePay">UPI/GPay/PhonePay</ion-radio>
+              </ion-item>
+              <ion-item
+                *ngIf="registrationForm.controls['role'].value==='sponsor' || registrationForm.controls['role'].value==='programOrganizer' || registrationForm.controls['role'].value==='CIHSRStaff'"
+              >
+                <ion-radio value="other">Other</ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextSeven()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  [disabled]="!registrationForm.controls['registrationCategory'].value || !registrationForm.controls['paymentMode'].value"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backSeven()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardEight">
+        <ion-card-content>
+          <h4 class="margin-bottom">
+            <b>Bank Transfer Details</b>
+          </h4>
+          <p class="margin-bottom">
+            Christian Institute of Health Sciences & Research<br />
+            Bank: State Bank of India<br />
+            Account No. 10810527634<br />
+            IFSC SBIN0000072
+          </p>
+          <ion-item lines="none">
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="Bank Transfer Transaction Id/Number"
+              placeholder="Enter Transaction Number"
+              formControlName="bankTransferTransactionId"
+              labelPlacement="stacked"
+            >
+            </ion-input>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <!-- <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="nextEight()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Next&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col> -->
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="submitRegistration()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Submit Registration&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backEight()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card color="light" *ngIf="showCardNine">
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label class="margin-bottom" position="stacked"
+              >Scan the code to pay through UPI</ion-label
+            >
+            <ion-img
+              src="../../../assets/UPI-Scan-Code.jpg"
+              alt="SBI SCAN CODE"
+            ></ion-img>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-input
+              class="ion-input-style"
+              type="text"
+              [clearInput]="true"
+              label="UPI/GPay/PhonePay UTR ID"
+              placeholder="Enter UPI/GPay/PhonePay UTR ID/Number"
+              formControlName="upiUTRNumber"
+              labelPlacement="stacked"
+            >
+            </ion-input>
+          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="submitRegistration()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  Submit Registration&nbsp;<ion-icon
+                    name="chevron-forward-circle-outline"
+                  ></ion-icon>
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="backNine()"
+                  style="--background: #34db42; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                >
+                  <ion-icon name="chevron-back-circle-outline"></ion-icon
+                  >&nbsp;Back
+                </ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button
+                  fill="clear"
+                  type="button"
+                  (click)="clearForm()"
+                  style="--background: #3498db; color: white"
+                  class="ion-padding-horizontal ion-margin-vertical"
+                  >Clear Form&nbsp;<ion-icon name="trash-outline"></ion-icon
+                ></ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </form>
+  </div>
+</ion-content>

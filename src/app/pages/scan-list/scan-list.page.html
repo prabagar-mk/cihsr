@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Scan List</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title class="ion-text-center bold-text" size="large">
+        <ion-text color="primary" class="bold-text">
+          SCAN LIST
+        </ion-text>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list *ngIf="event">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="background: rgb(17, 20, 220) 26%; color: white;" class="ion-text-center">
+          <h3>Attendance</h3>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-text-center">
+          <ion-button style="--background: #6E0E0E;" size="default" (click)="markAttendance()">Scan</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col style="background: rgb(17, 20, 220) 26%; color: white;" class="ion-text-center">
+          <h3>Conference Kit</h3>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-text-center">
+          <ion-button style="--background: #6E0E0E;" size="default" (click)="markKit()">Scan</ion-button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row *ngFor="let item of event.eventScanList">
+        <ion-col class="ion-text-center">
+          <ion-grid>
+            <ion-row>
+              <ion-col style="background: rgb(17, 20, 220) 26%; color: white;" class="ion-text-center">
+                <h3>{{item.name}}</h3>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col class="ion-text-center" size="4" *ngFor="let food of item.food">
+                <ion-button style="white-space: normal; --background: #6E0E0E;" expand="full" (click)="markFood(item, food)"
+                  class="ion-text-center">{{food.name}}</ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </ion-list>
+</ion-content>

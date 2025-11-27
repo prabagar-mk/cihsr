@@ -1,0 +1,7 @@
+{
+  "name": "cihsrConferenceApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

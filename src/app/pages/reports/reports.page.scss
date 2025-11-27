@@ -1,0 +1,77 @@
+.header-toolbar {
+    --background: transparent;
+    background: -webkit-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: -moz-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#053060", endColorstr="#FCB045", GradientType=1);
+    color: white;
+    opacity: 0.8;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    height: 150px;
+    width: 150px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+}
+/* Center title styling */
+.center-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .logo {
+    height: 120px;
+    width: 120px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+  }
+  .center-title {
+    font-size: 1.5rem;
+  }
+}
+
+.beige {
+  background-color:beige;
+}
+.cadetblue {
+  background-color:cadetblue;
+}
+.cornsilk {
+  background-color:cornsilk;
+}
+.darksalmon {
+  background-color:darksalmon;
+}
+.floralwhite {
+  background-color:floralwhite;
+}
+
+ion-accordion {
+  margin: 0 auto;
+}
+
+ion-accordion.accordion-expanding,
+ion-accordion.accordion-expanded {
+  width: calc(100% - 32px);
+
+  margin: 16px auto;
+}
+
+ion-accordion.accordion-collapsing ion-item[slot='header'],
+ion-accordion.accordion-collapsed ion-item[slot='header'] {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-light-contrast);
+}
+
+ion-accordion.accordion-expanding ion-item[slot='header'],
+ion-accordion.accordion-expanded ion-item[slot='header'] {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}

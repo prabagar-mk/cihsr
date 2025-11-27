@@ -1,0 +1,43 @@
+.header-toolbar {
+    --background: transparent;
+    background: -webkit-linear-gradient(90deg, rgba(5, 48, 96, 1) 50%, rgba(253, 29, 29, 1) 100%, rgba(252, 176, 69, 1) 100%);
+    background: -moz-linear-gradient(90deg, rgba(5, 48, 96, 1) 50%, rgba(253, 29, 29, 1) 100%, rgba(252, 176, 69, 1) 100%);
+    background: linear-gradient(90deg, rgba(5, 48, 96, 1) 50%, rgba(253, 29, 29, 1) 100%, rgba(252, 176, 69, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#053060", endColorstr="#FCB045", GradientType=1);
+    color: white;
+    opacity: 0.8;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    height: 150px;
+    width: 150px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+}
+
+.center-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .logo {
+    height: 100px;
+    width: 100px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+  }
+  .center-title {
+    font-size: 1.5rem;
+  }
+}
+
+
+.text-capitalize {
+  text-transform: capitalize
+}

@@ -1,0 +1,26 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="first">
+    <ion-header>
+      <ion-toolbar>
+      <ion-title>Menu</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <!-- <ion-item routerLink="/home">Home</ion-item>
+        <ion-item routerLink="/new-registration">New Registration</ion-item> -->
+        <ion-item routerLink="/registrations-list" (click)="toggleMenu()">Registrations List</ion-item>
+        <ion-item routerLink="/reports" (click)="toggleMenu()">Reports</ion-item>
+        <ion-item routerLink="/scan-list" (click)="toggleMenu()">Scan List</ion-item>
+        <!-- <ion-item *ngIf="myPlatform !=='web'" routerLink="/scan-code" (click)="toggleMenu()">Scan Code</ion-item> -->
+        <ion-item *ngIf="myPlatform ==='web'" routerLink="/print-badge" (click)="toggleMenu()">Print Badge</ion-item>
+        <ion-item *ngIf="myPlatform ==='web'" routerLink="/print-certificate" (click)="toggleMenu()">Print Certificate</ion-item>
+        <ion-item routerLink="/conference-report" (click)="toggleMenu()">Conference Report</ion-item>
+        <ion-item *ngIf="myPlatform ==='web'" routerLink="/upload-data" (click)="toggleMenu()">Upload Data</ion-item>
+        <ion-item (click)="logout()">Logout</ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+  <ion-router-outlet></ion-router-outlet>
+</ion-app>

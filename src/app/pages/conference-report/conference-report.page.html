@@ -1,0 +1,263 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Conference Report</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">conferenceReport</ion-title>
+    </ion-toolbar>
+  </ion-header> -->
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-card color="primary">
+          <ion-card-header>
+            <ion-card-title>Participants Attendance</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  <ion-item>
+                    <ion-label position="floating">Choose Conference</ion-label>
+                    <ion-select (ionChange)="getAttendance()" [(ngModel)]="conference">
+                      <ion-select-option *ngFor="let c of conferenceList; let i = index;" 
+                      value="{{c.eventId}}">{{c.eventName}}</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <ion-item>
+                  <ion-label position="floating">Choose Conference Date</ion-label>
+                <ion-datetime class="inputborder" (ionChange)="getEventAttendance()" [(ngModel)]="confDate"></ion-datetime>
+              </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  Total Paid Registrants
+                </ion-col>
+                <ion-col>
+                  Attended Registrants
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  {{items.length}}
+                </ion-col>
+                <ion-col>
+                  <ion-grid>
+                    <ion-row>
+                      <ion-col color="primary">
+                        Medicine: {{doctors}}
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col color="secondary">
+                        Nursing: {{nurses}}
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col color="tertiary">
+                        Allied health: {{alliedHealth}}
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col color="danger">
+                        Administration: {{adminstrators}}
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col color="primary">
+                        <br />Total: {{attendees}}
+                      </ion-col>
+                    </ion-row>
+                    
+                  </ion-grid>
+                </ion-col>
+              </ion-row>
+              
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col>
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Participant Details</ion-card-title>
+            <ion-card-subtitle>
+
+
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid>
+              <ion-row style="border: 1px solid green;">
+                <ion-col size="2" style="border: 1px solid green;">
+                  No
+                </ion-col>
+                <ion-col size="3" style="border: 1px solid green;">
+                  Registration Id
+                </ion-col>
+                <ion-col size="4" style="border: 1px solid green;">
+                  Name
+                </ion-col>
+                <ion-col size="3" style="border: 1px solid green;">
+                  Gender
+                </ion-col>
+              </ion-row>
+
+              <ion-row *ngFor="let attendee of attendeeDetails; let i=index;">
+                <ion-col size="2" style="border: 1px solid green;">
+                  {{i+1}}
+                </ion-col>
+                <ion-col size="3" style="border: 1px solid green;">
+                  {{attendee.registrationId}}
+                </ion-col>
+                <ion-col size="4" style="border: 1px solid green;text-transform: capitalize;" *ngIf="attendee.registrantFullName">
+                  {{attendee.registrantFullName}}
+                </ion-col>
+                <ion-col size="3" style="border: 1px solid green;text-transform: capitalize;" *ngIf="attendee.gender && attendee.gender !=='' 
+                && attendee.memberGender !== null">
+                  {{attendee.gender}}
+                </ion-col>
+                
+              </ion-row>
+            </ion-grid>
+
+          </ion-card-content>
+        </ion-card>
+
+        <ion-grid *ngIf="attendeeDetails && attendeeDetails.length>0">
+          <ion-row>
+            <ion-col>
+              <ion-button color="success" expand="block" (click)="downloadParticipants()">Download Attendance</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Participants Food</ion-card-title>
+            <ion-card-subtitle>
+              
+
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  <ion-grid>
+                    <ion-row>
+                      <ion-col>
+                        <ion-item>
+                          <ion-label position="floating">Choose Day</ion-label>
+                          <ion-select [(ngModel)]="confFoodDay" placeholder="Select Day" (ionChange)="getFoodDay()">
+                            
+                            <ion-select-option *ngFor="let d of confScanList" value="{{d.id}}">{{d.name}}
+                            </ion-select-option>
+                          </ion-select>
+                        </ion-item>
+                      </ion-col>
+                      <ion-col>
+                        <ion-item>
+                          <ion-label position="floating">Choose Food</ion-label>
+                          <ion-select [(ngModel)]="confFoodDayItem" placeholder="Select Food" (ionChange)="getFood()">
+                            <ion-select-option *ngFor="let di of confFoodDayItems" value="{{di.id}}">{{di.name}}
+                            </ion-select-option>
+                          </ion-select>
+                        </ion-item>
+                      </ion-col>
+                    </ion-row>
+
+                    <ion-row>                      
+                      <ion-col>
+                        Total Served count : {{dayFoodItemCount}}
+                      </ion-col>
+                    </ion-row>
+                  </ion-grid>
+                  
+                </ion-col>
+                <ion-col>
+                  <ion-card color="secondary">
+                    <ion-card-header>
+                      <ion-card-title>Participant Details</ion-card-title>
+                      <ion-card-subtitle>
+          
+          
+                      </ion-card-subtitle>
+                    </ion-card-header>
+          
+                    <ion-card-content>
+                      <ion-grid>
+                        <ion-row style="border: 1px solid green;">
+                          <ion-col size="2" style="border: 1px solid green;">
+                            No
+                          </ion-col>
+                          <ion-col size="3" style="border: 1px solid green;">
+                            Registration Id
+                          </ion-col>
+                          <ion-col size="4" style="border: 1px solid green;">
+                            Name
+                          </ion-col>
+                          <ion-col size="3" style="border: 1px solid green;">
+                            Gender
+                          </ion-col>
+                        </ion-row>
+          
+                        <ion-row *ngFor="let regis of foodAttendeeDetails; let i=index;">
+                          <ion-col size="2" style="border: 1px solid green;">
+                            {{i+1}}
+                          </ion-col>
+                          <ion-col size="3" style="border: 1px solid green;">
+                            {{regis.registrationId}}
+                          </ion-col>
+                          <ion-col size="4" style="border: 1px solid green;" *ngIf="regis.registrantFullName">
+                            {{regis.registrantFullName}}
+                          </ion-col>
+                          <ion-col size="3" style="border: 1px solid green;text-transform: capitalize;" *ngIf="regis.gender && regis.gender !=='' 
+                          && regis.memberGender !== null">
+                            {{regis.gender}}
+                          </ion-col>
+                        </ion-row>
+                      </ion-grid>
+                    </ion-card-content>
+                  </ion-card>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      
+    </ion-row>
+  </ion-grid>
+</ion-content>

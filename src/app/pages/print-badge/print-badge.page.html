@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Print Badge</ion-title>
+  </ion-toolbar>
+  <ion-item>
+    <ion-label position="floating">Choose Conference</ion-label>
+    <ion-select (ionChange)="getBadges()" [(ngModel)]="conference">
+      <ion-select-option value="neTBcon2025"
+        >NE TB Conference 2025</ion-select-option
+      >
+    </ion-select>
+  </ion-item>
+  <!-- <ion-item>
+    <ion-label position="stacked">Choose Category</ion-label>
+    <ion-select
+      [(ngModel)]="searchCategory"
+      placeholder="Select Member Category"
+      (ionChange)="filterRegistrants()"
+    >
+      <ion-select-option value="all">All</ion-select-option>
+      <ion-select-option value="medicine">Medicine</ion-select-option>
+      <ion-select-option value="nursing">Nursing</ion-select-option>
+      <ion-select-option value="alliedhealth">Allied Health</ion-select-option>
+      <ion-select-option value="administration"
+        >Administration</ion-select-option
+      >
+    </ion-select>
+  </ion-item> -->
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refreshPage($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-grid>
+    <ion-row *ngFor="let item of items;let i = index;">
+      <ion-col class="colBorder textCenter" *ngIf="item.registrationId" >
+        <div [ngClass]="{'delegate-bg': item.role === 'delegate', 'panelist-bg': item.role === 'panelist', 'speaker-bg': item.role === 'speaker'}" class="class" id="sectionToPrint{{i}}">
+          <ion-card class="badgeWidth">
+            <!-- <ion-card-title *ngIf="item.registrantFullName" class="textCenter titlefont">
+              <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+            </ion-card-title> -->
+            <ion-card-title *ngIf="item.registrantFullName" class="registrantName textCenter titlefont">
+              {{item.prefix}} {{ item.registrantFullName | titlecase }}
+            </ion-card-title>
+            <ion-card-subtitle *ngIf="item.organization" class="registrantInstitution textCenter subtitlefont">
+              {{item.organization}}
+            </ion-card-subtitle>
+            <!-- <ion-card-subtitle *ngIf="item.state" class="textCenter subtitlefont">
+              {{item.state}}
+            </ion-card-subtitle>
+            <ion-card-subtitle *ngIf="item.pincode" class="textCenter subtitlefont">
+              {{item.pincode}}
+            </ion-card-subtitle> -->
+            <ion-card-content class="card-content">
+              <ion-item class="textCenter subtitlefont" style="width: 90%;">
+                <div class="textCenter subtitlefont" style="width: 75%; margin: 0% 0% 0% 15%;">
+                  <svg id="barcode-{{i}}"></svg>
+                </div>
+              </ion-item>
+              <ion-card-subtitle *ngIf="item.registrationId" class="textCenter subtitlefont registrationId">
+                {{item.registrationId}}<br />
+              </ion-card-subtitle>
+            </ion-card-content>
+
+          </ion-card>
+        </div>
+        
+
+        <!-- <ion-button color="success" *ngIf="item.registrationId" id="printbutton{{i}}" size="default" (click)="printMe('sectionToPrint',i)">
+          Print Badge<ion-icon slot="end" name="print-outline"></ion-icon></ion-button> -->
+          <ion-button color="success" *ngIf="item.registrationId" id="printbutton{{i}}" size="default" (click)="printMe(item)">
+          Print Badge<ion-icon slot="end" name="print-outline"></ion-icon></ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

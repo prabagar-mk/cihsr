@@ -1,0 +1,60 @@
+.header-toolbar {
+    --background: transparent;
+    background: -webkit-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: -moz-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#053060", endColorstr="#FCB045", GradientType=1);
+    color: white;
+    opacity: 0.8;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    height: 150px;
+    width: 150px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+}
+/* Center title styling */
+.center-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .logo {
+    height: 120px;
+    width: 120px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+  }
+  .center-title {
+    font-size: 1.5rem;
+  }
+}
+
+
+// Hide all elements
+body.barcode-scanner-active {
+  visibility: hidden;
+  --background: transparent;
+  --ion-background-color: transparent;
+}
+
+// Show only the barcode scanner modal
+.barcode-scanner-modal {
+  visibility: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+  .barcode-scanner-modal {
+    --background: transparent;
+    --ion-background-color: transparent;
+  }
+
+  
+}

@@ -1,0 +1,166 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <!-- <ion-buttons>
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons> -->
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Reports</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">reports</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-accordion-group>
+    <ion-accordion value="first">
+      <ion-item slot="header" color="light">
+        <ion-label>Registrants List</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4"
+              ><ion-button (click)="downloadRegistrants()"
+                >Download</ion-button
+              ></ion-col
+            >
+          </ion-row>
+        </ion-grid>
+        <ion-grid>
+          <ion-row>
+            <ion-col class="beige" size="1">Sl</ion-col>
+            <ion-col class="cadetblue" size="3">Name</ion-col>
+            <ion-col class="cornsilk" size="3">Email</ion-col>
+            <ion-col class="darksalmon" size="3">Phone</ion-col>
+            <ion-col class="floralwhite" size="2">Payment</ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let reg of registrants; let i=index;">
+            <ion-col class="beige" size="1">{{i+1}}</ion-col>
+            <ion-col
+              class="cadetblue"
+              size="3"
+              style="text-transform: capitalize"
+              >{{reg.registrantFullName}}</ion-col
+            >
+            <ion-col class="cornsilk" size="3">{{reg.email}}</ion-col>
+            <ion-col class="darksalmon" size="3"
+              >{{reg.whatsappNumber}}</ion-col
+            >
+            <ion-col
+              class="floralwhite"
+              size="2"
+              style="text-transform: capitalize"
+              >{{reg.paymentStatus}}</ion-col
+            >
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="second">
+      <ion-item slot="header" color="light">
+        <ion-label>Payment Confirmed</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4"
+              ><ion-button (click)="downloadPaidRegistrants()"
+                >Download</ion-button
+              ></ion-col
+            >
+          </ion-row>
+        </ion-grid>
+        <ion-grid>
+          <ion-row>
+            <ion-col class="beige" size="1">Sl</ion-col>
+            <ion-col class="cadetblue" size="3">Name</ion-col>
+            <ion-col class="cornsilk" size="3">Email</ion-col>
+            <ion-col class="darksalmon" size="3">Phone</ion-col>
+            <ion-col class="floralwhite" size="2">Payment</ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let reg of confirmedRegistrants; let i=index;">
+            <ion-col class="beige" size="1">{{i+1}}</ion-col>
+            <ion-col
+              class="cadetblue"
+              size="3"
+              style="text-transform: capitalize"
+              >{{reg.registrantFullName}}</ion-col
+            >
+            <ion-col class="cornsilk" size="3">{{reg.email}}</ion-col>
+            <ion-col class="darksalmon" size="3"
+              >{{reg.whatsappNumber}}</ion-col
+            >
+            <ion-col
+              class="floralwhite"
+              size="2"
+              style="text-transform: capitalize"
+              >{{reg.paymentStatus}}</ion-col
+            >
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-accordion>
+    <ion-accordion value="third">
+      <ion-item slot="header" color="light">
+        <ion-label>Payment Not Confirmed</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content"><ion-grid>
+          <ion-row>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4">&nbsp;</ion-col>
+            <ion-col size="4"
+              ><ion-button (click)="downloadPendingRegistrants()"
+                >Download</ion-button
+              ></ion-col
+            >
+          </ion-row>
+        </ion-grid>
+        <ion-grid>
+          <ion-row>
+            <ion-col class="beige" size="1">Sl</ion-col>
+            <ion-col class="cadetblue" size="3">Name</ion-col>
+            <ion-col class="cornsilk" size="3">Email</ion-col>
+            <ion-col class="darksalmon" size="3">Phone</ion-col>
+            <ion-col class="floralwhite" size="2">Payment</ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let reg of unconfirmedRegistrants; let i=index;">
+            <ion-col class="beige" size="1">{{i+1}}</ion-col>
+            <ion-col
+              class="cadetblue"
+              size="3"
+              style="text-transform: capitalize"
+              >{{reg.registrantFullName}}</ion-col
+            >
+            <ion-col class="cornsilk" size="3">{{reg.email}}</ion-col>
+            <ion-col class="darksalmon" size="3"
+              >{{reg.whatsappNumber}}</ion-col
+            >
+            <ion-col
+              class="floralwhite"
+              size="2"
+              style="text-transform: capitalize"
+              >{{reg.paymentStatus}}</ion-col
+            >
+          </ion-row>
+        </ion-grid></div>
+    </ion-accordion>
+  </ion-accordion-group>
+</ion-content>

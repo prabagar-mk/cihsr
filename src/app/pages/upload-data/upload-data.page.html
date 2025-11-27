@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <ion-menu-toggle>
+        <ion-menu-button></ion-menu-button>
+      </ion-menu-toggle>
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+    <!-- Centered Page Title -->
+    <ion-title class="center-title">Upload Data</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">uploadData</ion-title>
+    </ion-toolbar>
+  </ion-header> -->
+  <ion-item lines="none">
+  <div class="file-upload-container">
+    <input
+      type="file"
+      id="customFile"
+      class="file-input"
+      (change)="onFileChange($event)"
+      #fileInput
+    />
+    <label for="customFile" class="custom-file-label">
+      <span class="icon"> &#x2191; </span>
+      <span class="text">Choose File</span>
+    </label> &nbsp;<ion-text style="white-space: normal;">{{fileName}}</ion-text>
+  </div>
+  </ion-item>
+  <!-- <ion-item>
+    <ion-button
+      expand="block"
+      (click)="fileInput.click()"
+      [disabled]="!uploadedData"
+    >
+      <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+      Process Data
+    </ion-button>
+  </ion-item> -->
+
+  <!-- <div *ngIf="dataToUpload && dataToUpload.length > 0">
+    <ion-list>
+      <ion-item *ngFor="let row of dataToUpload.slice(0, 5)">
+        <ion-label>
+          {{ row | json }}
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    <ion-text color="medium">Showing first {{ dataToUpload.length > 5 ? '5' : dataToUpload.length }} rows...</ion-text>
+  </div> -->
+
+  <ion-grid class="grid-overflow" *ngIf="dataToUpload && dataToUpload.length > 0">
+    <ion-row>
+      <ion-col size="12">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Event Id</th>
+              <th>Email Address</th>
+              <th>Email_1</th>
+              <th>Prefix</th>
+              <th>Name</th>
+              <th>Gender</th>
+              <th>Designation</th>
+              <th>Organization</th>
+              <th>WhatsApp Number</th>
+              <th>Alternate Contact Number (Emergency Contact)</th>
+              <th>Communication Address</th>
+              <th>Role</th>
+              <th>Present Paper/Poster</th>
+              <th>If yes?</th>
+              <th>Accommodation assistance</th>
+              <th>Mode of Travel</th>
+              <th>Arrival</th>
+              <th>Departure</th>
+              <th>Dietary preferences</th>
+              <th>Emergency Contact</th>
+              <th>Payment Mode</th>
+              <th>Payment Status</th>
+              <th>Registration Category</th>
+              <th>State</th>
+              <th>Organization Type</th>
+              <th>Medical conditions</th>
+              <th>Domain (Profession)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ud of dataToUpload; let i = index;">
+              <td>{{ud.eventId}}</td>
+              <td>{{ud.email}}</td>
+              <td>{{ud.email1}}</td>
+              <td>{{ud.prefix}}</td>
+              <td>{{ud.registrantFullName}}</td>
+              <td>{{ud.gender}}</td>
+              <td>{{ud.designation}}</td>
+              <td>{{ud.organization}}</td>
+              <td>{{ud.whatsappNumber}}</td>
+              <td>{{ud.alternateContact}}</td>
+              <td>{{ud.communicationAddress}}</td>
+              <td>{{ud.role}}</td>
+              <td>{{ud.presentPosterPaper}}</td>
+              <td>{{ud.presentPosterPaperYes}}</td>
+              <td>{{ud.requireAccommodationAssistance}}</td>
+              <td>{{ud.travelMode}}</td>
+              <td>{{ud.arrivalDate}}</td>
+              <td>{{ud.departureDate}}</td>
+              <td>{{ud.dietaryPreferences}}</td>
+              <td>{{ud.emergencyContact}}</td>
+              <td>{{ud.paymentMode}}</td>
+              <td>{{ud.paymentStatus}}</td>
+              <td>{{ud.registrationCategory}}</td>
+              <td>{{ud.state}}</td>
+              <td>{{ud.organizationType}}</td>
+              <td>{{ud.medicalConditions}}</td>
+              <td>{{ud.profession}}</td>
+              <!-- <td>January</td>
+              <td>31</td>
+              <td>❄️</td> -->
+            </tr>
+            <!-- <tr>
+              <td>February</td>
+              <td>28/29</td>
+              <td>❤️</td>
+            </tr>
+            <tr>
+              <td>March</td>
+              <td>31</td>
+              <td>🌱</td>
+            </tr> -->
+            <!-- Add other months similarly -->
+          </tbody>
+        </table>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div *ngIf="!uploadedData">
+    <ion-text color="medium">Upload an Excel file to see the preview here.</ion-text>
+  </div>
+
+  <ion-item *ngIf="dataToUpload && dataToUpload.length>0">
+    <ion-button
+      expand="block"
+      (click)="processData()"
+      [disabled]="!dataToUpload"
+    >
+      <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+      Process Data
+    </ion-button>
+  </ion-item>
+</ion-content>

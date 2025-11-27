@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "cihsr-a76db",
+    "public": "www",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

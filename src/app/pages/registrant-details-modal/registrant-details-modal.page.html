@@ -1,0 +1,130 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-title *ngIf="data && data.registrantFullName">{{data.registrantFullName}} Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <!-- Left side: Menu button + Logo -->
+    <div class="header-left" slot="start">
+      <img alt="CIHSR" src="../../../assets/logo-full-new.png" class="logo" />
+    </div>
+
+    <!-- Centered Page Title -->
+    <ion-title class="center-title" *ngIf="data && data.registrantFullName">
+      {{data.registrantFullName}}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item lines="none">
+      <h3><b>Personal Information</b></h3>
+    </ion-item>
+    <ion-item class="text-capitalize" lines="none">Full Name: {{data.prefix}}. {{data.registrantFullName}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Email: {{data.email}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Gender: {{data.gender}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Designation: {{data.designation}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Domain (Profession): {{data.profession}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Organization / Institution: {{data.organization}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">Organization Type: {{data.organizationType}}</ion-item>
+    <ion-item lines="none">Communication Address: {{data.communicationAddress}}</ion-item>
+    <ion-item class="text-capitalize" lines="none">City: {{data.city}}</ion-item>
+    <ion-item lines="none">State: {{data.state}}</ion-item>    
+    <ion-item lines="none">Pincode: {{data.pincode}}</ion-item>
+    <ion-item lines="none">WhatsApp Number: {{data.whatsappNumber}}</ion-item>
+    <ion-item lines="none">Alternate Contact Number (Emergency Contact): {{data.alternateContact}}</ion-item>
+    <ion-item lines="none">
+      <h3><b>Travel and Accommodation</b></h3>
+    </ion-item>
+    <ion-item class="text-capitalize" lines="none">Do you require accommodation assistance?: {{data.requireAccommodationAssistance}}</ion-item>
+    <ion-item lines="none">Mode of Travel: {{data.travelMode}}</ion-item>
+    <ion-item lines="none">Expected Date of Arrival: {{data.arrivalDate}}</ion-item>
+    <ion-item lines="none">Expected Date of Departure: {{data.departureDate}}</ion-item>
+    <ion-item lines="none">
+      <h3><b>Special Requirements</b></h3>
+    </ion-item>
+    <ion-item lines="none">Dietary Preference: {{data.dietaryPreferences}}</ion-item>
+    <ion-item lines="none">Any accessibility needs or medical conditions: {{data.medicalConditions}}</ion-item>
+    <ion-item lines="none">
+      <h3><b>Participation Details</b></h3>
+    </ion-item>
+    <ion-item lines="none">Role: {{data.role}}</ion-item>
+    <ion-item lines="none">Would you like to present a paper or poster?: {{data.presentPosterPaper}}</ion-item>
+    <ion-item lines="none">If 'Yes', title or topic of presentation: {{data.presentPosterPaperYes}}</ion-item>
+    <ion-item lines="none">
+      <h3 class="margin-bottom">
+        <b>Mode of Payment</b>
+      </h3>
+    </ion-item>
+    <ion-item lines="none">Registration Category: {{data.registrationCategory}}</ion-item>
+    <ion-item lines="none">How do you want to make the payment?: {{data.paymentMode}}</ion-item>
+    <ion-item lines="none">
+      <h4 class="margin-bottom">
+        <b>Bank Transfer Details</b>
+      </h4>
+    </ion-item>
+    <ion-item lines="none">Bank Transfer Transaction Id/Number: {{data.bankTransferTransactionId}}</ion-item>
+    <ion-item lines="none">
+      <h4 class="margin-bottom">
+        <b>UPI Payment</b>
+      </h4>
+    </ion-item>
+    <ion-item lines="none">UPI/GPay/PhonePay UTR ID/Number: {{data.upiUTRNumber}}</ion-item>
+    <ion-item lines="none">
+      <h4 class="margin-bottom">
+        <b>Registrant Payment</b>
+      </h4>
+    </ion-item>
+    <ion-item lines="none">Payment Status: {{data.paymentStatus}}</ion-item>
+
+    <ion-item lines="none">
+      <h4 class="margin-bottom">
+        <b>Registration Status: {{data.registrationStatus}}</b>
+      </h4>
+    </ion-item>
+    <ion-item lines="none">
+      <h4 class="margin-bottom">
+        <b>Registration ID: {{data.registrationId}}</b>
+      </h4>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-grid>
+        <ion-row>
+          <ion-col *ngIf="data.paymentStatus!=='paid'">
+            <ion-button
+              fill="clear"
+              type="button"
+              (click)="approvePayment()"
+              style="--background: #3498db; color: white"
+              class="ion-padding-horizontal ion-margin-vertical"
+            >
+              Approve Payment&nbsp;<ion-icon name="checkmark-done-outline"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col>
+            <ion-button
+              fill="clear"
+              type="button"
+              (click)="closeModal()"
+              style="--background: #34db42; color: white"
+              class="ion-padding-horizontal ion-margin-vertical"
+            >
+              <ion-icon name="chevron-back-circle-outline"></ion-icon
+              >&nbsp;Back
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+  </ion-list>
+</ion-content>

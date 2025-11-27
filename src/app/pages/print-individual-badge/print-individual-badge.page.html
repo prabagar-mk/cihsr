@@ -1,0 +1,33 @@
+<ion-content>
+  <!-- <div style="margin-top: 15%; background-color:beige;" id="printArea" [innerHTML]="sanitizedHTML"></div> -->
+  
+
+  <ion-grid>
+    <ion-row>
+      <ion-col class="colBorder textCenter" *ngIf="printHtml.registrationId" >
+        <div  [ngClass]="{'delegate-bg': printHtml.role === 'delegate', 'panelist-bg': printHtml.role === 'panelist', 'speaker-bg': printHtml.role === 'speaker'}" class="class" id="sectionToPrint">
+          <ion-card class="badgeWidth">
+            <ion-card-title *ngIf="printHtml.registrantFullName" class="registrantName textCenter titlefont">
+              {{printHtml.prefix}} {{ printHtml.registrantFullName | titlecase }}
+            </ion-card-title>
+            <ion-card-subtitle *ngIf="printHtml.organization" class="registrantInstitution textCenter subtitlefont">
+              {{printHtml.organization}}
+            </ion-card-subtitle>
+
+            <ion-card-content class="card-content">
+              <ion-item lines="none" class="textCenter subtitlefont" style="width: 95%;">
+                <div class="textCenter subtitlefont" style="width: 100%; margin: -9% 0% -3% 0%;">
+                  <svg id="barcode"></svg>
+                </div>
+              </ion-item>
+              <ion-card-subtitle *ngIf="printHtml.registrationId" class="textCenter subtitlefont registrationId">
+                {{printHtml.registrationId}}<br />
+              </ion-card-subtitle>
+            </ion-card-content>
+
+          </ion-card>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

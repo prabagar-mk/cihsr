@@ -1,6 +1,12 @@
 # Gradle files
 .gradle/
+.vscode/
+.angular/
 build/
+angular/
+node_modules/
+android/
+www/
 
 # Local configuration file (sdk path, etc)
 local.properties

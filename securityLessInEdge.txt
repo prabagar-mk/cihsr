@@ -1,0 +1,13 @@
+You can disable CORS in Microsoft Edge temporarily for development purposes:
+
+On Windows:
+Use PowerShell or Command Prompt to launch Edge with CORS disabled:
+
+powershell
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --user-data-dir="C:\msedge-dev-data" --disable-web-security
+
+This opens Edge without enforcing CORS.
+
+Use a separate user data directory to avoid affecting your main browser profile.
+
+Important: Don't use this for regular browsing—it disables key security features

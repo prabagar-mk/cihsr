@@ -1,0 +1,81 @@
+@media print and (width: 21cm) and (height: 29.7cm) {
+    @page {
+       margin: 3cm;
+    }
+}
+// ion-card{
+//     margin-inline: 4px;
+//     margin-top: 20px;
+//     box-shadow: rgb(0 0 0 / 1%) 0px 3px 1px -2px, 
+//     rgb(0 0 0 / 1%) 0px 2px 2px 0px,
+//     rgb(0 0 0 / 1%) 0px 1px 5px 0px;
+// }
+// .badgeWidth{
+//     width: 100%;
+//     margin: 0px;
+//     box-shadow: rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px;
+// }
+// .class {
+//     border: 1px solid red;
+// }
+
+ion-card{
+    margin-inline: 4px;
+    margin-top: 20px;
+    box-shadow: rgb(0 0 0 / 1%) 0px 3px 1px -2px, 
+    rgb(0 0 0 / 1%) 0px 2px 2px 0px,
+    rgb(0 0 0 / 1%) 0px 1px 5px 0px;
+}
+
+.registrantName {
+        margin: 60% 0% 0% 8%;
+    }
+    .registrantInstitution {
+        margin: 10% 0% 0% 10%;
+    }
+    .card-content {
+        margin: 11% 0% 0% 0% !important;
+        --background: transparent;
+    }
+    .registrationId {
+        margin: -7% 0% 0% 0%;
+        z-index: 1;
+    }
+
+    .class{
+        width: 50%;
+        margin: 0px auto;
+        text-align: center;
+        // border: 1px solid red;
+    }
+    .delegate-bg {
+        background: url('../../../assets/delegateBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 600px;
+        margin-top: 30px;
+    }
+    .panelist-bg {
+        background: url('../../../assets/panelistBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 600px;
+        margin-top: 30px;
+    }
+    .speaker-bg {
+        background: url('../../../assets/speakerBG.jpeg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 600px;
+        margin-top: 30px;
+    }
+    .badgeWidth{
+        --background: transparent;
+        width: 100%;
+        margin: 0px;
+        box-shadow: rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px;
+    }
+
+    svg {
+        width: 100%;
+    }

@@ -1,0 +1,162 @@
+.header-toolbar {
+    --background: transparent;
+    background: -webkit-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: -moz-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#053060", endColorstr="#FCB045", GradientType=1);
+    color: white;
+    opacity: 0.8;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    height: 150px;
+    width: 150px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+}
+/* Center title styling */
+.center-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .logo {
+    height: 120px;
+    width: 120px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+  }
+  .center-title {
+    font-size: 1.5rem;
+  }
+
+  .badgeWidth{
+    --background: transparent;
+    width: 100%;
+    margin: 0px;
+    box-shadow: rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px;
+    }
+    .registrantName {
+        margin: 58% 0% 0% 8%;
+    }
+    .registrantInstitution {
+        margin: 11% 0% 0% 10%;
+    }
+    .card-content {
+        margin: 11% 0% 0% 7% !important;
+        --background: transparent;
+    }
+    .registrationId {
+        margin: -7% 0% 0% 0%;
+        z-index: 1;
+    }
+    .class{
+        width: 100%;
+        margin: 0px auto;
+        text-align: center;
+        border: 1px solid red;
+    }
+}
+
+@media (min-width: 601px) {
+  
+    .registrantName {
+        margin: 62% 0% 0% 8%;
+    }
+    .registrantInstitution {
+        margin: 12% 0% 0% 13%;
+    }
+    .card-content {
+        margin: 11% 0% 0% 7% !important;
+        --background: transparent;
+    }
+    .registrationId {
+        margin: -2% 0% 0% 0%;
+        z-index: 1;
+    }
+
+    .class{
+        width: 750px;
+        margin: 0px auto;
+        text-align: center;
+        border: 1px solid red;
+    }
+}
+
+
+.textCenter{
+    text-align: center;
+    --border-color: var(--ion-item-border-color, 
+    var(--ion-border-color, 
+    var(--ion-color-step-150, rgba(0, 0, 0, 0))));
+    font-weight: 600;
+}
+
+
+.file-input {
+  display: none;
+}
+.custom-file-label {
+  display: inline-flex; /* Use flexbox to align icon and text */
+  align-items: center;
+  gap: 8px; /* Space between icon and text */
+  padding: 10px 20px;
+  background-color: #007bff; /* Primary blue color */
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 3. Hover and Focus effects for interactivity */
+.custom-file-label:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 4. Style the icon */
+.custom-file-label .icon {
+  font-size: 20px; /* Adjust size of the icon (using an arrow character here) */
+  line-height: 1; /* Ensure vertical alignment */
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--ion-font-family, 'Arial, sans-serif');
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .styled-table thead tr {
+    background-color: var(--ion-color-primary, #3880ff);
+    color: var(--ion-color-light, #ffffff);
+  }
+
+  .styled-table th,
+  .styled-table td {
+    border: 1px solid var(--ion-color-medium, #c8c7cc);
+    padding: 12px 15px;
+  }
+
+  .styled-table tbody tr:nth-child(even) {
+    background-color: var(--ion-color-light-shade, #f2f4f8);
+  }
+
+  .styled-table tbody tr:hover {
+    background-color: var(--ion-color-primary-tint, #d0e2ff);
+  }
+
+  .grid-overflow {
+        overflow-x: scroll;
+  }

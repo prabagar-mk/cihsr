@@ -1,0 +1,161 @@
+.header-toolbar {
+    --background: transparent;
+    background: -webkit-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: -moz-linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    background: linear-gradient(90deg, rgb(17, 20, 220) 26%, rgb(240, 19, 39) 100%, rgb(81, 140, 202) 25%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#053060", endColorstr="#FCB045", GradientType=1);
+    color: white;
+    opacity: 0.8;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    height: 150px;
+    width: 150px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+}
+/* Center title styling */
+.center-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .logo {
+    height: 120px;
+    width: 120px;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+  }
+  .center-title {
+    font-size: 1.5rem;
+  }
+
+  .badgeWidth{
+    --background: transparent;
+    width: 100%;
+    margin: 0px;
+    box-shadow: rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px;
+    }
+    .registrantName {
+        margin: 58% 0% 0% 8%;
+    }
+    .registrantInstitution {
+        margin: 11% 0% 0% 10%;
+    }
+    .card-content {
+        margin: 11% 0% 0% 7% !important;
+        --background: transparent;
+    }
+    .registrationId {
+        margin: -7% 0% 0% 0%;
+        z-index: 1;
+    }
+    .class{
+        width: 100%;
+        margin: 0px auto;
+        text-align: center;
+        border: 1px solid red;
+    }
+    .delegate-bg {
+        background: url('../../../assets/delegateBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 610px;
+    }
+    .panelist-bg {
+        background: url('../../../assets/panelistBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 655px;
+    }
+    .speaker-bg {
+        background: url('../../../assets/speakerBG.jpeg');
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 655px;
+    }
+}
+
+@media (min-width: 601px) {
+  
+    .registrantName {
+        margin: 62% 0% 0% 8%;
+    }
+    .registrantInstitution {
+        margin: 12% 0% 0% 13%;
+    }
+    .card-content {
+        margin: 11% 0% 0% 7% !important;
+        --background: transparent;
+    }
+    .registrationId {
+        margin: -2% 0% 0% 0%;
+        z-index: 1;
+    }
+
+    .class{
+        width: 750px;
+        margin: 0px auto;
+        text-align: center;
+        border: 1px solid red;
+    }
+    .delegate-bg {
+        background: url('../../../assets/delegateBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 750px;
+        height: 1050px;
+    }
+    .panelist-bg {
+        background: url('../../../assets/panelistBG.jpg');
+        background-repeat: no-repeat;
+        background-size: 750px;
+        height: 1050px;
+    }
+    .speaker-bg {
+        background: url('../../../assets/speakerBG.jpeg');
+        background-repeat: no-repeat;
+        background-size: 750px;
+        height: 1050px;
+    }
+    .badgeWidth{
+        --background: transparent;
+        width: 100%;
+        margin: 0px;
+        box-shadow: rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px, rgb(0 0 0 / 1%) 0px 0px 0px 0px;
+    }
+    // .rid-text {
+
+    // }
+}
+
+
+.textCenter{
+    text-align: center;
+    --border-color: var(--ion-item-border-color, 
+    var(--ion-border-color, 
+    var(--ion-color-step-150, rgba(0, 0, 0, 0))));
+    font-weight: 600;
+}
+
+
+
+.titlefont{
+    font-size: xx-large;
+}
+.subtitlefont{
+    font-size: large;
+}
+.institutionfont{
+    font-size:large;
+}
+
+svg {
+  width: 100%;
+}
